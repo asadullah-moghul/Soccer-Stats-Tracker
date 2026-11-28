@@ -12,17 +12,6 @@ public class StatsCalculator {
         return playerMatches;
     }
 
-    public static ArrayList<String> playerNames(ArrayList<Match> matches) {
-        ArrayList<String> names = new ArrayList<>();
-        for (Match match : matches) {
-            String playerName = match.getPlayerName();
-            if (!names.contains(playerName)) {
-                names.add(playerName);
-            }
-        }
-        return names;
-    }
-
     public static int totalGoals(ArrayList<Match> matches) {
         int totalGoals = 0;
         for (Match match : matches) {

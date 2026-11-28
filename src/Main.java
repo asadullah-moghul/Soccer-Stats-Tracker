@@ -11,7 +11,7 @@ public class Main {
             matches = storage.loadMatches();
         } catch (IOException e) {
             System.out.println("Error loading match data: " + e.getMessage());
-            matches = new ArrayList<>();
+            return;
         }
         ConsoleMenu menu = new ConsoleMenu(storage, matches);
         menu.run();
