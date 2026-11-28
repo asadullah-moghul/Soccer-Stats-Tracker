@@ -20,7 +20,8 @@ public class ConsoleMenu {
     }
 
     public void run() {
-        while (true) {
+        boolean running = true;
+        while (running) {
             System.out.println("Soccer Stats Tracker Menu:");
             System.out.println(LOG_MATCH + ". Log a new match");
             System.out.println(VIEW_MATCHES + ". View all matches");
@@ -28,8 +29,7 @@ public class ConsoleMenu {
             System.out.println(EXIT + ". Exit");
             System.out.print("Choose an option: ");
 
-            int choice = scanner.nextInt();
-            scanner.nextLine(); // Consume newline
+            int choice = readInt("Choose an option: ", LOG_MATCH, EXIT);
 
             switch (choice) {
                 case LOG_MATCH:
@@ -43,9 +43,8 @@ public class ConsoleMenu {
                     break;
                 case EXIT:
                     System.out.println("Exiting...");
-                    return;
-                default:
-                    System.out.println("Invalid option. Please try again.");
+                    running = false;
+                    break;
             }
         }
     }
@@ -56,21 +55,15 @@ public class ConsoleMenu {
             String dateInput = scanner.nextLine();
             LocalDate date = LocalDate.parse(dateInput);
 
-            System.out.print("Enter player name: ");
-            String playerName = scanner.nextLine();
+            String playerName = readName("Enter player name: ");
 
-            System.out.print("Enter opponent: ");
-            String opponent = scanner.nextLine();
+            String opponent = readName("Enter opponent: ");
 
-            System.out.print("Enter minutes played: ");
-            int minutesPlayed = scanner.nextInt();
+            int minutesPlayed = readInt("Enter minutes played: ", 0, 120);
 
-            System.out.print("Enter goals scored: ");
-            int goals = scanner.nextInt();
+            int goals = readInt("Enter goals scored: ", 0, 120);
 
-            System.out.print("Enter assists made: ");
-            int assists = scanner.nextInt();
-            scanner.nextLine(); // Consume newline
+            int assists = readInt("Enter assists made: ", 0, 120);
 
             Match match = new Match(date, playerName, opponent, minutesPlayed, goals, assists);
             matches.add(match);
@@ -80,8 +73,6 @@ public class ConsoleMenu {
             System.out.println("Invalid date format. Please use YYYY-MM-DD.");
         } catch (IOException e) {
             System.out.println("Error saving match data: " + e.getMessage());
-        } catch (Exception e) {
-            System.out.println("An error occurred while logging the match: " + e.getMessage());
         }
     }
 
@@ -97,14 +88,40 @@ public class ConsoleMenu {
     }
 
     public void showPlayerStats() {
-        System.out.print("Enter player name to view statistics: ");
-        String playerName = scanner.nextLine();
+        String playerName = readName("Enter player name to view statistics: ");
         ArrayList<Match> playerMatches = StatsCalculator.matchesForPlayer(matches, playerName);
         if (playerMatches.isEmpty()) {
             System.out.println("No matches found for player: " + playerName);
         } else {
             String summary = StatsCalculator.summarize(playerName, playerMatches);
             System.out.println(summary);
+        }
+    }
+
+    private int readInt(String prompt, int min, int max) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+            try {
+                int value = Integer.parseInt(input);
+                if (value >= min && value <= max) {
+                    return value;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a valid integer.");
+            }
+            System.out.println("Please enter a number between " + min + " and " + max + ".");
+        }
+    }
+
+    private String readName(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+            if (!input.isEmpty() && !input.contains(",")) {
+                return input;
+            }
+            System.out.println("Please enter a name that isn't blank and doesn't contain commas.");
         }
     }
 }
