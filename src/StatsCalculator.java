@@ -46,6 +46,23 @@ public class StatsCalculator {
         return (double) total / matchesPlayed;
     }
 
+    public static int longestScoringStreak(ArrayList<Match> matches) {
+        int longestStreak = 0;
+        int currentStreak = 0;
+
+        for (Match match : matches) {
+            if (match.getGoals() > 0) {
+                currentStreak++;
+                if (currentStreak > longestStreak) {
+                    longestStreak = currentStreak;
+                }
+            } else {
+                currentStreak = 0;
+            }
+        }
+        return longestStreak;
+    }
+
     public static String summarize(String playerName, ArrayList<Match> matches) {
         int matchesPlayed = matches.size();
         int totalGoals = totalGoals(matches);
@@ -53,14 +70,15 @@ public class StatsCalculator {
         int totalMinutes = totalMinutes(matches);
 
         return String.format(
-                "Player: %s\nMatches Played: %d\nTotal Goals: %d\nTotal Assists: %d\nTotal Minutes Played: %d\nGoals per Game: %.2f\nAssists per Game: %.2f",
+                "Player: %s\nMatches Played: %d\nTotal Goals: %d\nTotal Assists: %d\nTotal Minutes Played: %d\nGoals per Game: %.2f\nAssists per Game: %.2f\nLongest Scoring Streak: %d",
                 playerName,
                 matchesPlayed,
                 totalGoals,
                 totalAssists,
                 totalMinutes,
                 perGame(totalGoals, matchesPlayed),
-                perGame(totalAssists, matchesPlayed)
+                perGame(totalAssists, matchesPlayed),
+                longestScoringStreak(matches)
         );
     }
 }
