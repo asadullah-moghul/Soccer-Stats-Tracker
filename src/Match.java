@@ -2,6 +2,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
 public class Match {
+    // Fields are final because a logged match is a historical record that shouldn't change after it's created.
     private final LocalDate date;
     private final String playerName;
     private final String opponent;
@@ -19,8 +20,9 @@ public class Match {
         this.assists = assists;
     }
 
-    // Static method to create a Match object from a CSV line
+    // Parses a CSV line into a Match object to allow loading matches from a file
     public static Match fromCSV(String line) {
+        // Passes -1 to split() to include empty strings in the result, so a blank column doesn't get skipped
         String[] parts = line.split(",", -1);
         if (parts.length != CSV_COLUMN_COUNT) {
             throw new IllegalArgumentException("Invalid data format: " + line);
@@ -40,12 +42,11 @@ public class Match {
         }
     }
 
-    // Method to convert a Match object to a CSV line
+    // Converts a Match object into a CSV line to allow saving matches to a file
     public String toCSV() {
         return String.join(",", date.toString(), playerName, opponent, String.valueOf(minutesPlayed), String.valueOf(goals), String.valueOf(assists));
     }
 
-    // Getters for the Match class fields
     public LocalDate getDate() {
         return date;
     }
@@ -71,7 +72,7 @@ public class Match {
         return assists;
     }
 
-    // toString method for displaying match information in a readable format
+    // Called automatically by System.out.println(match), so every place that prints a match uses the same format
     @Override
     public String toString() {
         return date + " - " + playerName + " vs " + opponent + ": " + minutesPlayed + " mins, " + goals + " goals, " + assists + " assists";
