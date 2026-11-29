@@ -2,7 +2,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
 public class Match {
-
     private final LocalDate date;
     private final String playerName;
     private final String opponent;
@@ -20,6 +19,7 @@ public class Match {
         this.assists = assists;
     }
 
+    // Static method to create a Match object from a CSV line
     public static Match fromCSV(String line) {
         String[] parts = line.split(",", -1);
         if (parts.length != CSV_COLUMN_COUNT) {
@@ -40,10 +40,12 @@ public class Match {
         }
     }
 
+    // Method to convert a Match object to a CSV line
     public String toCSV() {
         return String.join(",", date.toString(), playerName, opponent, String.valueOf(minutesPlayed), String.valueOf(goals), String.valueOf(assists));
     }
 
+    // Getters for the Match class fields
     public LocalDate getDate() {
         return date;
     }
@@ -51,6 +53,7 @@ public class Match {
     public String getPlayerName() {
         return playerName;
     }
+
 
     public String getOpponent() {
         return opponent;
@@ -68,6 +71,7 @@ public class Match {
         return assists;
     }
 
+    // toString method for displaying match information in a readable format
     @Override
     public String toString() {
         return date + " - " + playerName + " vs " + opponent + ": " + minutesPlayed + " mins, " + goals + " goals, " + assists + " assists";

@@ -14,6 +14,7 @@ public class MatchStorage {
         this.csvFile = new File(csvPath);
     }
 
+    // Load matches from the CSV file
     public ArrayList<Match> loadMatches() throws IOException {
         ArrayList<Match> matches = new ArrayList<>();
 
@@ -22,11 +23,11 @@ public class MatchStorage {
         }
 
         try (BufferedReader br = new BufferedReader(new FileReader(csvFile))) {
-            br.readLine(); // Skip header line
+            br.readLine();
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.trim().isEmpty()) {
-                    continue; // Skip empty lines
+                    continue; 
                 }
                 try {
                     Match match = Match.fromCSV(line);
@@ -39,6 +40,7 @@ public class MatchStorage {
         return matches;
     }
 
+    // Save matches to the CSV file 
     public void saveMatches(ArrayList<Match> matches) throws IOException {
         File parentDir = csvFile.getParentFile();
         if (parentDir != null) {

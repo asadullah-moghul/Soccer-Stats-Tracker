@@ -2,6 +2,7 @@ import java.util.ArrayList;
 
 public class StatsCalculator {
 
+    // Function to filter matches for a specific player
     public static ArrayList<Match> matchesForPlayer(ArrayList<Match> matches, String playerName) {
         ArrayList<Match> playerMatches = new ArrayList<>();
         for (Match match : matches) {
@@ -12,6 +13,7 @@ public class StatsCalculator {
         return playerMatches;
     }
 
+    // Function to calculate total goals, assists, and minutes played for a list of matches
     public static int totalGoals(ArrayList<Match> matches) {
         int totalGoals = 0;
         for (Match match : matches) {
@@ -20,6 +22,7 @@ public class StatsCalculator {
         return totalGoals;
     }
 
+    // Function to calculate total assists for a list of matches
     public static int totalAssists(ArrayList<Match> matches) {
         int totalAssists = 0;
         for (Match match : matches) {
@@ -28,6 +31,7 @@ public class StatsCalculator {
         return totalAssists;
     }
 
+    // Function to calculate total minutes played for a list of matches
     public static int totalMinutes(ArrayList<Match> matches) {
         int totalMinutes = 0;
         for (Match match : matches) {
@@ -36,6 +40,7 @@ public class StatsCalculator {
         return totalMinutes;
     }
 
+    // Function to calculate per-game averages for goals and assists
     public static double perGame(int total, int matchesPlayed) {
         if (matchesPlayed == 0) {
             return 0.0;
@@ -43,6 +48,7 @@ public class StatsCalculator {
         return (double) total / matchesPlayed;
     }
 
+    // Function to summarize statistics for a specific player
     public static String summarize(String playerName, ArrayList<Match> matches) {
         int matchesPlayed = matches.size();
         int totalGoals = totalGoals(matches);

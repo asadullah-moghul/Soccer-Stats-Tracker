@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class ConsoleMenu {
+    // Menu options
     private static final int LOG_MATCH = 1;
     private static final int VIEW_MATCHES = 2;
     private static final int VIEW_PLAYER_STATS = 3;
@@ -19,9 +20,11 @@ public class ConsoleMenu {
         this.matches = matches;
     }
 
+    // Run the console menu
     public void run() {
         boolean running = true;
         while (running) {
+            // Display menu options
             System.out.println("Soccer Stats Tracker Menu:");
             System.out.println(LOG_MATCH + ". Log a new match");
             System.out.println(VIEW_MATCHES + ". View all matches");
@@ -29,6 +32,7 @@ public class ConsoleMenu {
             System.out.println(EXIT + ". Exit");
             System.out.print("Choose an option: ");
 
+            // Read user input and handle menu options
             int choice = readInt("Choose an option: ", LOG_MATCH, EXIT);
 
             switch (choice) {
@@ -49,6 +53,7 @@ public class ConsoleMenu {
         }
     }
 
+    // Function to log a new match
     public void logMatch() {
         try {
             System.out.print("Enter match date (YYYY-MM-DD): ");
@@ -76,6 +81,7 @@ public class ConsoleMenu {
         }
     }
 
+    // Function to display all logged matches
     public void showAllMatches() {
         if (matches.isEmpty()) {
             System.out.println("No matches logged yet.");
@@ -87,6 +93,7 @@ public class ConsoleMenu {
         }
     }
 
+    // Function to display statistics for a specific player
     public void showPlayerStats() {
         String playerName = readName("Enter player name to view statistics: ");
         ArrayList<Match> playerMatches = StatsCalculator.matchesForPlayer(matches, playerName);
@@ -98,6 +105,7 @@ public class ConsoleMenu {
         }
     }
 
+    // Helper function to read an integer input within a specified range
     private int readInt(String prompt, int min, int max) {
         while (true) {
             System.out.print(prompt);
@@ -114,6 +122,7 @@ public class ConsoleMenu {
         }
     }
 
+    // Helper function to read a non-empty name input that doesn't contain commas
     private String readName(String prompt) {
         while (true) {
             System.out.print(prompt);
