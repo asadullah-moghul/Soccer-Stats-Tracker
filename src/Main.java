@@ -12,7 +12,7 @@ public class Main {
             matches = storage.loadMatches();
         } catch (IOException e) {
             System.out.println("Error loading match data: " + e.getMessage());
-            // Exitted the program if the data file can't be read, as continuing without data would be pointless
+            // Exited the program if the data file can't be read, as continuing would overwrite the file and lose all data
             return;
         }
         ConsoleMenu menu = new ConsoleMenu(storage, matches);

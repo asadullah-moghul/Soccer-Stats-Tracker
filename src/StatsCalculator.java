@@ -46,6 +46,7 @@ public class StatsCalculator {
         return (double) total / matchesPlayed;
     }
 
+    // Calculates the longest streak of matches with at least one goal scored, assuming the matches are in chronological order
     public static int longestScoringStreak(ArrayList<Match> matches) {
         int longestStreak = 0;
         int currentStreak = 0;

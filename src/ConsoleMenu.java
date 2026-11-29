@@ -11,12 +11,10 @@ public class ConsoleMenu {
     private static final int VIEW_PLAYER_STATS = 3;
     private static final int EXIT = 4;
 
-    // Created a Scanner instance to read user input from the console
     private final Scanner scanner = new Scanner(System.in);
     private final MatchStorage storage;
     private final ArrayList<Match> matches;
 
-    // Added a constructor to initialize the MatchStorage and matches list
     public ConsoleMenu(MatchStorage storage, ArrayList<Match> matches) {
         this.storage = storage;
         this.matches = matches;
@@ -53,7 +51,6 @@ public class ConsoleMenu {
         }
     }
 
-    // Added a method to log a new match, which prompts the user for match details
     public void logMatch() {
         try {
             // Prompted the user for date first to ensure match date is valid before asking for other details
@@ -84,7 +81,6 @@ public class ConsoleMenu {
         }
     }
 
-    // Added a method to display all logged matches, which iterates through the matches list and prints each match's details
     public void showAllMatches() {
         // Handled the case where there are no matches logged yet, so the user isn't confused by an empty list
         if (matches.isEmpty()) {
@@ -97,7 +93,6 @@ public class ConsoleMenu {
         }
     }
 
-    // Added a method to display player statistics, which prompts the user for a player name and calculates their stats using the StatsCalculator class
     public void showPlayerStats() {
         String playerName = readName("Enter player name to view statistics: ");
         ArrayList<Match> playerMatches = StatsCalculator.matchesForPlayer(matches, playerName);

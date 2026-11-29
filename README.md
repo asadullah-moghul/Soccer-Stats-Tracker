@@ -8,11 +8,11 @@ I play indoor soccer on a weekly basis with a group of 10 - 15 friends. Currentl
 
 ## How It Works
 
-When the program starts, it loads every saved match from `data/matches.csv`. Each row is one player's performance in one game: the date, player, opponent, minutes played, goals, and assists. A menu then lets the user:
+When the program starts, it loads every saved match from `data/matches.csv`. Each row is one player's performance in one game: the date, player, opponent, minutes played, goals, assists, and longest scoring streak. A menu then lets the user:
 
 1. **Log a new match.** Each input is checked before it's accepted, and the match is saved to the CSV right away so nothing is lost if the program is closed.
 2. **View all matches** that have been logged.
-3. **View a player's stats**: matches played, total goals, assists, and minutes, plus goals and assists per game.
+3. **View a player's stats**: matches played; total goals, assists, and minutes; goals and assists per game; and their longest scoring streak (most consecutive matches with at least one goal).
 
 ![System Diagram](docs/system-diagram.png)
 
@@ -24,7 +24,7 @@ The code is split into one class per job:
 | `src/ConsoleMenu.java` | Menu loop and validated user input |
 | `src/Match.java` | One player's match, and converting it to/from a CSV row |
 | `src/MatchStorage.java` | Reading and writing `data/matches.csv` |
-| `src/StatsCalculator.java` | Totals and per-game averages for a player |
+| `src/StatsCalculator.java` | Totals, per-game averages, and longest scoring streak for a player |
 
 ## Tech Stack
 
@@ -84,6 +84,8 @@ Total Assists: 4
 Total Minutes Played: 375
 Goals per Game: 0.60
 Assists per Game: 0.80
+Longest Scoring Streak: 1
+Longest Scoring Streak: 1
 Soccer Stats Tracker Menu:
 1. Log a new match
 2. View all matches
