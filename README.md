@@ -103,7 +103,7 @@ Invalid input (letters instead of numbers, negative numbers, blank names, or nam
 - [x] View past matches and player stats
 - [x] Calculate totals and averages
 - [x] Validate input and handle edge cases (invalid numbers, blank names, commas in names, missing data file)
-- [ ] Calculate streaks and advanced metrics (Schedule)
+- [x] Calculate longest scoring streak (Schedule)
 - [ ] JUnit tests for edge cases (Schedule)
 - [ ] Data visualizations (Schedule)
 - [ ] GUI instead of the terminal (Schedule)
