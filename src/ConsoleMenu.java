@@ -30,7 +30,6 @@ public class ConsoleMenu {
             System.out.println(VIEW_MATCHES + ". View all matches");
             System.out.println(VIEW_PLAYER_STATS + ". View player statistics");
             System.out.println(EXIT + ". Exit");
-            System.out.print("Choose an option: ");
 
             // Read user input and handle menu options
             int choice = readInt("Choose an option: ", LOG_MATCH, EXIT);
